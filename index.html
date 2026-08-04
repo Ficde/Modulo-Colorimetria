@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Modulo Colorimetría</header>
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">(Estructura respetada, sin repetir instrucciones, 10 actividades, fidelidad total al contenido del manual)</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Este bloque profundiza en la interpretación estratégica del color, su impacto psicológico y su aplicación consciente en imagen personal y comunicación.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Este bloque presenta situaciones aplicadas donde el uso del color impacta directamente en la percepción, la coherencia de imagen y la comunicación profesional.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Este bloque propone ejercicios aplicados para implementar diagnóstico cromático, selección estratégica y coherencia visual en imagen personal y profesional.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Fundamentos de la colorimetría',
+            title: 'Dimensión psicológica del color',
+            instruction: 'Describí cómo el color influye en las emociones y la percepción según la psicología del color.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('color') || v.includes('influye')) c++;
+                if (v.includes('emoci') || v.includes('comunicaci') || v.includes('psicol')) c++;
+                return c >= 2;
+            },
+            tutor: 'Recordá el impacto inmediato del color en el cerebro.',
+            explanation: 'El color influye en la emoción y la percepción actuando como herramienta de comunicación no verbal que genera respuestas psicológicas inmediatas.'
+        },
+        {
+            type: 'text',
+            badge: 'Lenguaje visual',
+            title: 'Color como mensaje',
+            instruction: 'Explica por qué el color se considera un lenguaje universal.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('color')) c++;
+                if (v.includes('funciona') || v.includes('lenguaje')) c++;
+                if (v.includes('comunica') || v.includes('identidad') || v.includes('palabras')) c++;
+                return c >= 2;
+            },
+            tutor: 'Pensá en lo que transmite sin palabras.',
+            explanation: 'El color funciona como lenguaje simbólico que comunica identidad y emociones sin necesidad de palabras.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Objetivos del módulo',
+            title: 'Competencias a desarrollar',
+            instruction: 'Identificá aprendizajes que se trabajan en colorimetría.',
+            items: [
+                { text: 'Comprender simbolismo del color', correct: true },
+                { text: 'Aplicar círculo cromático', correct: true },
+                { text: 'Implementar teoría en moda y branding', correct: true },
+                { text: 'Ignorar subtonos personales', correct: false }
+            ],
+            tutor: 'Pensá en psicología, técnica y aplicación.',
+            explanation: 'La colorimetría integra simbolismo, círculo cromático y aplicación en moda, maquillaje y branding.'
+        },
+        {
+            type: 'text',
+            badge: 'Clasificación cromática',
+            title: 'Temperatura del color',
+            instruction: 'Diferenciá colores cálidos y fríos según su efecto comunicacional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('colores') || v.includes('transmiten')) c++;
+                if (v.includes('energ') || v.includes('cercan') || v.includes('proyectan') || v.includes('temperatura')) c++;
+                return c >= 2;
+            },
+            tutor: 'Asocia fuego y agua.',
+            explanation: 'Los colores cálidos transmiten energía y cercanía, mientras que los fríos proyectan calma y profesionalismo según su temperatura.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Componentes del color',
+    title: 'Ejes fundamentales',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. El sistema Munsell organiza el color según __________, __________ y saturación.<br>',
+    blanks: ['tono', 'valor'],
+    tutor: 'Recordá los tres ejes del árbol de Munsell.',
+    explanation: 'El sistema Munsell clasifica el color por tono, valor y saturación para ordenar percepción y armonía.'
+},
+        {
+            type: 'text',
+            badge: 'Armonías cromáticas',
+            title: 'Relaciones visuales',
+            instruction: 'Explica qué caracteriza a una armonía complementaria.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('armon') || v.includes('complementaria')) &&
+                    (v.includes('combina') || v.includes('colores') || v.includes('generando') || v.includes('visual'))
+                );
+            },
+            tutor: 'Pensá en colores enfrentados en el círculo.',
+            explanation: 'La armonía complementaria combina colores opuestos del círculo cromático generando contraste y equilibrio visual.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Modelos de color',
+            title: 'Sistemas cromáticos',
+            instruction: 'Seleccioná modelos cromáticos explicados en el manual.',
+            items: [
+                { text: 'RYB', correct: true },
+                { text: 'Pantone emocional', correct: false },
+                { text: 'RGB', correct: true },
+                { text: 'CMYK', correct: true }
+            ],
+            tutor: 'Diferencia pigmento y luz.',
+            explanation: 'Los modelos RYB, RGB y CMYK organizan color material y color luz según su aplicación.'
+        },
+        {
+            type: 'text',
+            badge: 'Test de color',
+            title: 'Diagnóstico personal',
+            instruction: 'Explicá qué permite identificar el test de color en una persona.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                (v.includes('identifica') || v.includes('personal') || v.includes('crom'))
+                );
+            },
+            tutor: 'Relacioná piel, ojos y cabello.',
+            explanation: 'El test de color identifica estación y subtono personal para lograr armonía entre piel, ojos y paleta cromática.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Conceptos básicos',
+            title: 'Evaluación inicial',
+            instruction: 'Marcá afirmaciones correctas',
+            items: [
+                { text: 'La saturación indica claridad del color.', color: 'red' },
+                { text: 'Los colores fríos inspiran calma y profesionalismo.', color: 'green' },
+                { text: 'El círculo cromático no muestra relaciones entre colores.', color: 'red' },
+                { text: 'El valor se refiere a claridad u oscuridad.', color: 'green' }
+            ],
+            tutor: 'Revisa temperatura, valor y estructura del círculo.',
+            explanation: 'La temperatura define sensación, el valor indica claridad y el círculo cromático muestra relaciones de armonía.'
+        },
+        {
+            type: 'text',
+            badge: 'Aplicación integral',
+            title: 'Color estratégico',
+            instruction: 'Elabora una síntesis sobre la importancia del color en moda, maquillaje y branding personal.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('color') || v.includes('aplicado')) &&
+                    (v.includes('estrat') || v.includes('identidad') || v.includes('personal'))
+                );
+            },
+            tutor: 'Pensá en presencia profesional.',
+            explanation: 'El color aplicado estratégicamente fortalece identidad, coherencia y comunicación en moda, maquillaje y branding personal.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Impacto emocional del color',
+            title: 'Reacción psicológica',
+            instruction: 'Analizá cómo una elección cromática inadecuada puede alterar la percepción emocional en una interacción profesional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('elecci') || v.includes('incorrecta')) &&
+                    (v.includes('modificar') || v.includes('emoci') || v.includes('profesional'))
+                );
+            },
+            tutor: 'Pensá en el efecto inmediato que genera el color.',
+            explanation: 'Una elección cromática incorrecta puede modificar la emoción percibida y afectar la comunicación profesional.'
+        },
+        {
+            type: 'text',
+            badge: 'Temperatura y mensaje',
+            title: 'Interpretación visual',
+            instruction: 'Fundamenta por qué la temperatura del color debe alinearse con el mensaje que se desea transmitir.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('temperatura') || v.includes('asegura') || v.includes('coherencia')) &&
+                    (v.includes('mensaje') || v.includes('percepci') || v.includes('observador'))
+                );
+            },
+            tutor: 'Relaciona intención con sensación térmica del color.',
+            explanation: 'La temperatura adecuada asegura coherencia entre mensaje visual y percepción del observador.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Errores en aplicación cromática',
+            title: 'Desarmonía visual',
+            instruction: 'Seleccioná situaciones que generan desarmonía cromática.',
+            items: [
+                { text: 'Mezclar subtonos opuestos sin intención', correct: true },
+                { text: 'Ignorar estación personal', correct: true },
+                { text: 'No considerar valor y saturación', correct: true },
+                { text: 'Aplicar armonías complementarias equilibradas', correct: false }
+            ],
+            tutor: 'Pensá en la coherencia entre subtono y armonía.',
+            explanation: 'Ignorar subtonos, valor y saturación provoca desarmonía y afecta percepción visual.'
+        },
+        {
+            type: 'text',
+            badge: 'Sistema Munsell',
+            title: 'Organización perceptiva',
+            instruction: 'Explica cómo el sistema Munsell facilita la comprensión técnica del color.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('sistema') || v.includes('Munsell')) &&
+                    (v.includes('organiza') || v.includes('saturaci') || v.includes('armon'))
+                );
+            },
+            tutor: 'Recordá la estructura tridimensional.',
+            explanation: 'El sistema Munsell organiza el color según tono, valor y saturación para ordenar percepción y armonía.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Armonías cromáticas',
+    title: 'Relaciones estratégicas',
+    instruction: 
+        'Completar la frase.<br><br>' +
+        '1. Una armonía complementaria se basa en colores __________ que generan __________ visual.<br>',
+    blanks: ['opuestos', 'contraste'],
+    tutor: 'Pensá en el círculo cromático.',
+    explanation: 'Los colores opuestos producen contraste que equilibra la composición visual.'
+},
+        {
+            type: 'text',
+            badge: 'Estaciones cromáticas',
+            title: 'Diagnóstico personal',
+            instruction: 'Reflexioná sobre por qué identificar la estación personal mejora la coherencia de imagen.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('estaci') || v.includes('armon')) &&
+                    (v.includes('alineada') || v.includes('caracter') || v.includes('exposici') || v.includes('oportunidades') || v.includes('naturales'))
+                );
+            },
+            tutor: 'Asocia piel, ojos y paleta.',
+            explanation: 'Reconocer estación y subtono permite armonía cromática alineada con características naturales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Aplicación estratégica del color',
+            title: 'Imagen profesional',
+            instruction: 'Identifica usos estratégicos del color en comunicación profesional.',
+            items: [
+                { text: 'Refuerzo de identidad visual', correct: true },
+                { text: 'Elección aleatoria de tonos', correct: false },
+                { text: 'Generación de impacto emocional', correct: true },
+                { text: 'Construcción de coherencia visual', correct: true }
+            ],
+            tutor: 'Pensá en intención comunicacional.',
+            explanation: 'El color refuerza identidad, genera impacto emocional y construye coherencia visual estratégica.'
+        },
+        {
+            type: 'text',
+            badge: 'Saturación y percepción',
+            title: 'Intensidad cromática',
+            instruction: 'Analizá cómo la saturación puede modificar la fuerza del mensaje visual.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('saturaci') || v.includes('determina') || v.includes('intensidad')) &&
+                    (v.includes('modifica') || v.includes('percepci') || v.includes('emocional') || v.includes('visual'))
+                );
+            },
+            tutor: 'Pensá en colores vibrantes y apagados.',
+            explanation: 'La saturación determina intensidad y modifica la percepción emocional del mensaje visual.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación conceptual',
+            title: 'Comprensión técnica',
+            instruction: 'Marcá afirmaciones correctas',
+            items: [
+                { text: 'El valor indica claridad u oscuridad del color.', color: 'green' },
+                { text: 'La armonía cromática mejora la coherencia visual.', color: 'green' },
+                { text: 'La temperatura del color no influye en el mensaje.', color: 'red' },
+                { text: 'El subtono personal es irrelevante en imagen.', color: 'red' }
+            ],
+            tutor: 'Revisá valor, temperatura y armonía.',
+            explanation: 'El valor, temperatura y armonía influyen en la percepción y coherencia cromática.'
+        },
+        {
+            type: 'text',
+            badge: 'Síntesis crítica',
+            title: 'Color estratégico',
+            instruction: 'Elabora una reflexión breve sobre la importancia de aplicar el color con criterio técnico y emocional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Aplicar') || v.includes('color')) &&
+                    (v.includes('criterio') || v.includes('emocional') || v.includes('estratégica'))
+                );
+            },
+            tutor: 'Integra técnica y psicología del color.',
+            explanation: 'Aplicar color con criterio técnico y emocional fortalece la coherencia visual y comunicación estratégica.'
+        }
+    ],
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Entrevista profesional',
+            title: 'Elección cromática estratégica',
+            instruction: 'Una persona con subtono frío elige tonos anaranjados intensos para una reunión laboral formal. Evalúa el posible efecto visual y perceptivo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('contraste') ||
+                    (
+                        (v.includes('inadecuado') || v.includes('desarmon') || v.includes('profesional'))
+                    )    
+                );
+            },
+            tutor: 'Pensá en la coherencia entre piel y paleta.',
+            explanation: 'El contraste inadecuado entre subtono y paleta genera desarmonía y altera la percepción profesional.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Temperatura y mensaje',
+            title: 'Interpretación situacional',
+            instruction: 'Marcá afirmaciones correctas sobre elección cromática',
+            items: [
+                { text: 'Los colores fríos transmiten serenidad y profesionalismo.', color: 'green' },
+                { text: 'La temperatura no influye en el mensaje visual.', color: 'red' },
+                { text: 'El subtono personal es irrelevante en la asesoría.', color: 'red' },
+                { text: 'La coherencia cromática fortalece la imagen.', color: 'green' }
+            ],
+            tutor: 'Relacioná temperatura, coherencia y percepción.',
+            explanation: 'La temperatura y coherencia cromática influyen directamente en la percepción e imagen profesional.'
+        },
+        {
+            type: 'text',
+            badge: 'Branding personal',
+            title: 'Identidad visual',
+            instruction: 'Un emprendedor utiliza una paleta vibrante y saturada para comunicar calma y confianza. Interpreta la coherencia del mensaje visual.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('saturaci') || v.includes('contradecir')) &&
+                    (v.includes('mensaje') || v.includes('coherencia') || v.includes('identidad'))
+                );
+            },
+            tutor: 'Pensá en la intensidad emocional del color.',
+            explanation: 'Una saturación elevada puede contradecir el mensaje de calma y afectar la coherencia de identidad visual.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Diagnóstico cromático',
+            title: 'Análisis práctico',
+            instruction: 'Seleccioná aspectos a considerar al realizar un test de color.',
+            items: [
+                { text: 'Subtono de piel', correct: true },
+                { text: 'Color natural de ojos', correct: true },
+                { text: 'Preferencias momentáneas', correct: false },
+                { text: 'Iluminación adecuada', correct: true }
+            ],
+            tutor: 'Pensá en condiciones objetivas de análisis.',
+            explanation: 'El subtono, ojos e iluminación correcta permiten un diagnóstico cromático preciso y armonía.'
+        },
+        {
+            type: 'text',
+            badge: 'Evento social',
+            title: 'Impacto emocional',
+            instruction: 'En una conferencia motivacional se elige una paleta oscura y apagada. Analizá el posible impacto en la emoción del público.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('valor') || v.includes('oscuro') || v.includes('energ')) &&
+                    (v.includes('emocional') || v.includes('afectar') || v.includes('mensaje'))
+                );
+            },
+            tutor: 'Pensá en claridad y energía visual.',
+            explanation: 'Un valor oscuro y apagado reduce energía emocional y puede afectar la percepción del mensaje.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Armonía complementaria',
+            title: 'Evaluación visual',
+            instruction: 'Marcá afirmaciones correctas sobre armonía complementaria',
+            items: [
+                { text: 'Elimina el contraste visual.', color: 'red' },
+                { text: 'No tiene aplicación en imagen personal.', color: 'red' },
+                { text: 'Combina colores opuestos en el círculo cromático.', color: 'green' },
+                { text: 'Genera equilibrio mediante contraste.', color: 'green' }
+            ],
+            tutor: 'Recordá relación entre opuestos y contraste.',
+            explanation: 'La armonía complementaria utiliza elementos opuestos para crear contraste equilibrado en imagen.'
+        },
+        {
+            type: 'text',
+            badge: 'Saturación en exceso',
+            title: 'Intensidad desmedida',
+            instruction: 'Observa un look completamente saturado en tonos brillantes. Evalúa el efecto comunicacional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('saturaci') || v.includes('excesiva')) &&
+                    (v.includes('aumenta') || v.includes('intensidad') || v.includes('impacto') || v.includes('desproporcionado'))
+                );
+            },
+            tutor: 'Pensá en sobreestimulación visual.',
+            explanation: 'Una saturación excesiva aumenta intensidad y puede generar impacto visual desproporcionado.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Coherencia cromática',
+            title: 'Ajuste estratégico',
+            instruction: 'Identificá decisiones que mejoran coherencia cromática en imagen profesional.',
+            items: [
+                { text: 'Respetar estación personal', correct: true },
+                { text: 'Combinar valores compatibles', correct: true },
+                { text: 'Ignorar subtono', correct: false },
+                { text: 'Equilibrar saturación', correct: true }
+            ],
+            tutor: 'Pensá en armonía integral.',
+            explanation: 'Respetar estación, combinar valores y equilibrar saturación fortalece coherencia visual.'
+        },
+        {
+            type: 'text',
+            badge: 'Paleta corporativa',
+            title: 'Comunicación estratégica',
+            instruction: 'Una marca elige tonos fríos para comunicar innovación tecnológica. Interpreta la intención cromática.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('tonos') || v.includes('refuerzan')) &&
+                    (v.includes('identidad') || v.includes('innovadora') || v.includes('tecnol'))
+                );
+            },
+            tutor: 'Asocia frío con modernidad.',
+            explanation: 'Los tonos fríos refuerzan la identidad innovadora y proyectan percepción profesional y tecnológica.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación integral',
+            title: 'Aplicación estratégica del color',
+            instruction: 'Marcá afirmaciones correctas sobre uso profesional del color',
+            items: [
+                { text: 'La saturación no afecta la percepción emocional.', color: 'red' },
+                { text: 'El valor influye en la claridad u oscuridad visual.', color: 'green' },
+                { text: 'La armonía no impacta coherencia visual.', color: 'red' },
+                { text: 'El subtono personal orienta la elección cromática.', color: 'green' }
+            ],
+            tutor: 'Relacioná valor, saturación y subtono.',
+            explanation: 'El valor, saturación y subtono determinan percepción y coherencia en imagen profesional.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Diagnóstico inicial',
+            title: 'Evaluación cromática personal',
+            instruction: 'Seleccioná pasos necesarios para realizar un análisis cromático completo.',
+            items: [
+                { text: 'Observar subtono de piel', correct: true },
+                { text: 'Elegir colores según tendencia', correct: false },
+                { text: 'Evaluar color natural de ojos y cabello', correct: true },
+                { text: 'Analizar bajo iluminación neutra', correct: true }
+            ],
+            tutor: 'Pensá en condiciones técnicas objetivas.',
+            explanation: 'Subtono, rasgos naturales e iluminación adecuada permiten un diagnóstico cromático preciso y coherente.'
+        },
+        {
+            type: 'text',
+            badge: 'Paleta estratégica',
+            title: 'Selección consciente',
+            instruction: 'Explica cómo elegir una paleta personal alineada a tu estación cromática.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Elegir') || v.includes('garantiza') || v.includes('coherencia') || v.includes('naturales'))
+                );
+            },
+            tutor: 'Recordá compatibilidad entre piel y temperatura.',
+            explanation: 'Elegir paleta según estación garantiza armonía y coherencia visual con características naturales.'
+        },
+        {
+         type: 'blanks',
+         badge: 'Aplicación técnica',
+         title: 'Ajuste visual',
+         instruction: 
+        'Completá las frases.<br><br>' +
+        '1. La correcta elección de __________ y __________ fortalece la armonía en imagen profesional.<br>',
+         blanks: ['valor', 'saturación'],
+         tutor: 'Pensá en claridad e intensidad del color.',
+         explanation: 'Ajustar valor y saturación mejora armonía y percepción en imagen profesional.'
+},
+        {
+            type: 'traffic',
+            badge: 'Coherencia cromática',
+            title: 'Evaluación práctica',
+            instruction: 'Marcá afirmaciones correctas sobre aplicación estratégica del color',
+            items: [
+                { text: 'Respetar el subtono mejora la coherencia visual.', color: 'green' },
+                { text: 'Ignorar la estación no afecta la percepción.', color: 'red' },
+                { text: 'La temperatura del color es irrelevante en la asesoría.', color: 'red' },
+                { text: 'El equilibrio entre valor y saturación mejora la imagen.', color: 'green' }
+            ],
+            tutor: 'Relacioná subtono, valor y temperatura.',
+            explanation: 'Subtono, valor y temperatura determinan coherencia y percepción cromática profesional.'
+        },
+        {
+            type: 'text',
+            badge: 'Imagen corporativa',
+            title: 'Elección de colores institucionales',
+            instruction: 'Diseñá una recomendación cromática para una marca que busca transmitir confianza y profesionalismo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('tonos') || v.includes('equilibrados')) &&
+                    (v.includes('transmiten') || v.includes('confianza') || v.includes('profesionalismo') || v.includes('corporativa'))
+                );
+            },
+            tutor: 'Asocia tonos fríos y equilibrio.',
+            explanation: 'Los tonos fríos equilibrados transmiten confianza y profesionalismo reforzando la identidad corporativa.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Revisión de coherencia',
+            title: 'Ajuste de look profesional',
+            instruction: 'Identificá decisiones que optimizan coherencia cromática en un look laboral.',
+            items: [
+                { text: 'Usar saturaciones extremas sin criterio', correct: false },
+                { text: 'Combinar colores complementarios con equilibrio', correct: true },
+                { text: 'Alinear paleta con estación personal', correct: true },
+                { text: 'Controlar contraste entre prendas', correct: true }
+            ],
+            tutor: 'Pensá en armonía visual integral.',
+            explanation: 'Equilibrar complementarios, respetar estación y controlar contraste mejora coherencia profesional.'
+        },
+        {
+            type: 'text',
+            badge: 'Ajuste estacional',
+            title: 'Adaptación cromática',
+            instruction: 'Explica cómo adaptar tu paleta a diferentes estaciones del año sin perder coherencia.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Adaptar') || v.includes('valor') || v.includes('intensidad')) &&
+                    (v.includes('mantiene') || v.includes('coherencia') || v.includes('identidad') || v.includes('crom'))
+                );
+            },
+            tutor: 'Pensá en variaciones de valor e intensidad.',
+            explanation: 'Adaptar valor e intensidad según estación mantiene coherencia sin alterar identidad cromática.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación estratégica',
+            title: 'Gestión del color',
+            instruction: 'Marcá afirmaciones correctas sobre uso profesional del color.',
+            items: [
+                { text: 'El valor influye en la claridad visual.', color: 'green' },
+                { text: 'La armonía cromática fortalece la coherencia.', color: 'green' },
+                { text: 'La saturación no afecta la intensidad emocional.', color: 'red' },
+                { text: 'El subtono es irrelevante en imagen personal.', color: 'red' }
+            ],
+            tutor: 'Relacioná valor, saturación y armonía.',
+            explanation: 'Valor, saturación y armonía determinan intensidad emocional y coherencia visual.'
+        },
+        {
+            type: 'text',
+            badge: 'Propuesta personal',
+            title: 'Estrategia cromática individual',
+            instruction: 'Planteá una acción concreta para aplicar la colorimetría en tu comunicación diaria.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Aplicar') || v.includes('estrategia') || v.includes('coherente') || v.includes('diaria'))
+                );
+            },
+            tutor: 'Pensá en vestimenta y presencia digital.',
+            explanation: 'Aplicar estrategia cromática coherente refuerza identidad y comunicación en presencia diaria.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Integración final',
+            title: 'Aplicación profesional del color',
+            instruction: 'Seleccioná afirmaciones correctas sobre implementación de colorimetría.',
+            items: [
+                { text: 'La visibilidad es irrelevante', correct: false },
+                { text: 'El diagnóstico cromático orienta la elección de paleta', correct: true },
+                { text: 'La coherencia visual fortalece percepción', correct: true },
+                { text: 'La temperatura comunica sensaciones', correct: true }
+            ],
+            tutor: 'Recordá el impacto psicológico del color.',
+            explanation: 'El diagnóstico, coherencia y temperatura del color influyen en la percepción y comunicación profesional.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
